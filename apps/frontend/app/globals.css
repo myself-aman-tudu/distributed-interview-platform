@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+@theme {
+  /* Replicating the warm/neutral high-end engineering docs aesthetic */
+  --color-background: #FBFBFA;
+  --color-foreground: #1C1C1A;
+  
+  --color-card: #FFFFFF;
+  --color-card-foreground: #1C1C1A;
+  
+  --color-muted: #F4F4F2;
+  --color-muted-foreground: #70706E;
+  
+  --color-border: #ECECE9;
+  --color-primary: #F97316;
+  --color-primary-foreground: #FFFFFF;
+
+  --radius-lg: 8px;
+  --radius-md: 6px;
+  --radius-sm: 4px;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  -webkit-font-smoothing: antialiased;
+}
+
+code {
+  background-color: var(--color-muted);
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  font-size: 0.875em;
+  border: 1px solid var(--color-border);
+}

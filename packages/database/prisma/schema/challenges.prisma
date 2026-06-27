@@ -1,0 +1,40 @@
+model CodingChallenge {
+  id          String   @id @default(uuid())
+  title       String
+  description String
+  difficulty  String
+  createdAt   DateTime @default(now())
+
+  // Relations
+  templates ChallengeTemplate[]
+  drivers   ChallengeDriver[]
+  testCases ChallengeTestCase[]
+}
+
+model ChallengeTemplate {
+  id          String @id @default(uuid())
+  challengeId String
+  language    String
+  code        String
+
+  challenge CodingChallenge @relation(fields: [challengeId], references: [id], onDelete: Cascade)
+}
+
+model ChallengeDriver {
+  id          String @id @default(uuid())
+  challengeId String
+  language    String
+  code        String
+
+  challenge CodingChallenge @relation(fields: [challengeId], references: [id], onDelete: Cascade)
+}
+
+model ChallengeTestCase {
+  id          String  @id @default(uuid())
+  challengeId String
+  input       String
+  output      String
+  isSample    Boolean @default(false)
+
+  challenge CodingChallenge @relation(fields: [challengeId], references: [id], onDelete: Cascade)
+}

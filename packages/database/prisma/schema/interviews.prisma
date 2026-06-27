@@ -1,0 +1,11 @@
+model Interview {
+  id            String   @id @default(uuid())
+  interviewerId String
+  candidateId   String
+  status        String   @default("SCHEDULED")
+  createdAt     DateTime @default(now())
+
+  // Relations
+  interviewer User @relation("InterviewerSessions", fields: [interviewerId], references: [id])
+  candidate   User @relation("CandidateSessions", fields: [candidateId], references: [id])
+}

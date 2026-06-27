@@ -1,0 +1,18 @@
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String
+  name      String
+  role      Role     @default(CANDIDATE)
+  createdAt DateTime @default(now())
+
+  // Relations
+  interviews Interview[] @relation("InterviewerSessions")
+  sessions   Interview[] @relation("CandidateSessions")
+}
+
+enum Role {
+  CANDIDATE
+  INTERVIEWER
+  ADMIN
+}

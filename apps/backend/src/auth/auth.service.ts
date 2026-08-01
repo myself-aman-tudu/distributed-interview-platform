@@ -11,15 +11,18 @@ export class AuthService {
   ) {}
 
   async register(dto: any) {
-    const { email, password, name } = dto;
+    const { email, password, name, role } = dto;
 
     const existingUser = await this.prisma.user.findUnique({ where: { email } });
     if (existingUser) throw new BadRequestException('Email already in use');
 
     const hashedPassword = await bcrypt.hash(password, 10);
 
+    // Only allow CANDIDATE or INTERVIEWER on self-registration; ADMIN must be seeded manually
+    const assignedRole = role === 'INTERVIEWER' ? 'INTERVIEWER' : 'CANDIDATE';
+
     const user = await this.prisma.user.create({
-      data: { email, name, password: hashedPassword },
+      data: { email, name, password: hashedPassword, role: assignedRole },
     });
 
     return { message: 'User registered successfully', userId: user.id };
@@ -47,6 +50,9 @@ export class AuthService {
     return {
       message: 'Login successful',
       access_token,
+      role: user.role,
+      name: user.name,
+      email: user.email,
     };
   }
 }

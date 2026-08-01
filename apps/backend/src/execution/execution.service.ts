@@ -42,15 +42,33 @@ export class ExecutionService {
     const tempDir = path.join(process.cwd(), 'tmp', runId);
     fs.mkdirSync(tempDir, { recursive: true });
 
-    let filename = 'solution.js';
-    let dockerImage = 'node:18-alpine';
-    let runCommand = `node /sandbox/solution.js`;
+    // Language configuration
+    const langConfig: Record<string, { filename: string; dockerImage: string; runCommand: string }> = {
+      javascript: {
+        filename: 'solution.js',
+        dockerImage: 'node:18-alpine',
+        runCommand: 'node /sandbox/solution.js',
+      },
+      python: {
+        filename: 'solution.py',
+        dockerImage: 'python:3.10-alpine',
+        runCommand: 'python3 /sandbox/solution.py',
+      },
+      cpp: {
+        filename: 'solution.cpp',
+        dockerImage: 'gcc:13-bookworm',
+        // compile first, then run; errors go to stderr which we capture
+        runCommand: 'g++ -O2 -o /sandbox/solution /sandbox/solution.cpp && /sandbox/solution',
+      },
+      java: {
+        filename: 'Solution.java',
+        dockerImage: 'eclipse-temurin:21-alpine',
+        runCommand: 'javac /sandbox/Solution.java -d /sandbox && java -cp /sandbox Solution',
+      },
+    };
 
-    if (language === 'python') {
-      filename = 'solution.py';
-      dockerImage = 'python:3.10-alpine';
-      runCommand = `python3 /sandbox/solution.py`;
-    }
+    const config = langConfig[language] ?? langConfig['javascript'];
+    const { filename, dockerImage, runCommand } = config;
 
     const scriptPath = path.join(tempDir, filename);
     fs.writeFileSync(scriptPath, fullExecutionScript);

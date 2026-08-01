@@ -6,11 +6,16 @@ import { useRouter } from "next/navigation";
 export default function LandingPage() {
   const router = useRouter();
 
-  // Add this hook right here:
   useEffect(() => {
     const token = localStorage.getItem("access_token");
+    const role  = localStorage.getItem("user_role");
     if (token) {
-      router.push("/dashboard");
+      // Route to the correct dashboard based on stored role
+      if (role === "INTERVIEWER") {
+        router.push("/interviewer");
+      } else {
+        router.push("/dashboard");
+      }
     }
   }, [router]);
   return (
